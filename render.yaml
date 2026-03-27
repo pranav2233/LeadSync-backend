@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: leadsync-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATABASE_PATH
+        value: /tmp/leadsync.db
+      - key: LEADSYNC_JWT_SECRET
+        generateValue: true
