@@ -1,0 +1,12 @@
+server:
+  port: 8000
+
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+
+leadsync:
+  jwt-secret: change-me-before-public-deploy
+  token-ttl-seconds: 2592000
+  database-path: data/leadsync.db
