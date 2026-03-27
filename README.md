@@ -66,9 +66,9 @@ This repo now includes a `render.yaml` and `Dockerfile` for a free Render web se
 
 Important limitation:
 
-- The app currently uses SQLite.
-- On Render free web services, the filesystem is ephemeral, so the database is lost on restart, redeploy, or idle spin-down.
-- This is acceptable for demos, but not for production.
+- Local development still falls back to SQLite at `data/leadsync.db`.
+- Render deploys now use a free Render Postgres database instead of SQLite.
+- Free Render Postgres expires 30 days after creation unless upgraded, so this is still for demo/testing use.
 
 Deploy steps:
 
@@ -82,7 +82,7 @@ Then in Render:
 
 1. Create a new Blueprint from this GitHub repo.
 2. Render will detect `render.yaml`.
-3. Approve the free `web` service creation.
+3. Approve the free `web` service and free `Postgres` database creation.
 4. After deploy, Render assigns a public URL like `https://leadsync-backend.onrender.com`.
 
 Health check:

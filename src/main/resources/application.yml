@@ -9,4 +9,5 @@ spring:
 leadsync:
   jwt-secret: ${LEADSYNC_JWT_SECRET:change-me-before-public-deploy-minimum-32b}
   token-ttl-seconds: ${LEADSYNC_TOKEN_TTL_SECONDS:2592000}
+  database-url: ${DATABASE_URL:}
   database-path: ${DATABASE_PATH:data/leadsync.db}

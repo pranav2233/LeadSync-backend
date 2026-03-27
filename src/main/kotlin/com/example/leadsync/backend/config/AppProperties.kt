@@ -6,5 +6,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 data class AppProperties(
     val jwtSecret: String,
     val tokenTtlSeconds: Long,
+    val databaseUrl: String?,
     val databasePath: String,
 )

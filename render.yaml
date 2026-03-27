@@ -1,3 +1,9 @@
+databases:
+  - name: leadsync-postgres
+    plan: free
+    region: singapore
+    databaseName: leadsync
+
 services:
   - type: web
     name: leadsync-backend
@@ -9,7 +15,9 @@ services:
     envVars:
       - key: PORT
         value: 10000
-      - key: DATABASE_PATH
-        value: /tmp/leadsync.db
+      - key: DATABASE_URL
+        fromDatabase:
+          name: leadsync-postgres
+          property: connectionString
       - key: LEADSYNC_JWT_SECRET
         generateValue: true
