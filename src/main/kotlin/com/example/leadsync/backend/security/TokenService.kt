@@ -14,9 +14,14 @@ import javax.crypto.SecretKey
 class TokenService(
     appProperties: AppProperties,
 ) {
-    private val secretKey: SecretKey = Keys.hmacShaKeyFor(
-        appProperties.jwtSecret.toByteArray(StandardCharsets.UTF_8),
-    )
+    private val secretKey: SecretKey = appProperties.jwtSecret
+        .toByteArray(StandardCharsets.UTF_8)
+        .also { secretBytes ->
+            require(secretBytes.size >= 32) {
+                "leadsync.jwt-secret must be at least 32 bytes for HS256."
+            }
+        }
+        .let(Keys::hmacShaKeyFor)
     private val tokenTtlMillis = appProperties.tokenTtlSeconds * 1000
 
     fun createAccessToken(user: UserRecord): String {

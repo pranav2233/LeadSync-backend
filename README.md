@@ -58,4 +58,35 @@ backend/data/leadsync.db
 ## Notes
 
 - The mobile app currently syncs a full-account snapshot instead of per-record conflict resolution.
-- Before public deployment, replace `leadsync.jwt-secret` in `src/main/resources/application.yml`.
+- Before public deployment, set `LEADSYNC_JWT_SECRET` in your hosting platform.
+
+## Free cloud deploy
+
+This repo now includes a `render.yaml` and `Dockerfile` for a free Render web service.
+
+Important limitation:
+
+- The app currently uses SQLite.
+- On Render free web services, the filesystem is ephemeral, so the database is lost on restart, redeploy, or idle spin-down.
+- This is acceptable for demos, but not for production.
+
+Deploy steps:
+
+```bash
+git add .
+git commit -m "Add Render deployment"
+git push origin main
+```
+
+Then in Render:
+
+1. Create a new Blueprint from this GitHub repo.
+2. Render will detect `render.yaml`.
+3. Approve the free `web` service creation.
+4. After deploy, Render assigns a public URL like `https://leadsync-backend.onrender.com`.
+
+Health check:
+
+```text
+https://<your-render-subdomain>.onrender.com/health
+```

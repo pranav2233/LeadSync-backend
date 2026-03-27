@@ -1,5 +1,5 @@
 server:
-  port: 8000
+  port: ${PORT:8000}
 
 spring:
   jackson:
@@ -7,6 +7,6 @@ spring:
       write-dates-as-timestamps: true
 
 leadsync:
-  jwt-secret: change-me-before-public-deploy
-  token-ttl-seconds: 2592000
-  database-path: data/leadsync.db
+  jwt-secret: ${LEADSYNC_JWT_SECRET:change-me-before-public-deploy-minimum-32b}
+  token-ttl-seconds: ${LEADSYNC_TOKEN_TTL_SECONDS:2592000}
+  database-path: ${DATABASE_PATH:data/leadsync.db}

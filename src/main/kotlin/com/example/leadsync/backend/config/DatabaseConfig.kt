@@ -1,7 +1,7 @@
 package com.example.leadsync.backend.config
 
 import com.zaxxer.hikari.HikariDataSource
-import jakarta.annotation.PostConstruct
+import org.springframework.boot.ApplicationRunner
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -28,9 +28,8 @@ class DatabaseConfig(
         }
     }
 
-    @PostConstruct
-    fun initializeSchema() {
-        val jdbcTemplate = JdbcTemplate(dataSource())
+    @Bean
+    fun schemaInitializer(jdbcTemplate: JdbcTemplate) = ApplicationRunner {
         jdbcTemplate.execute(
             """
             CREATE TABLE IF NOT EXISTS users (
